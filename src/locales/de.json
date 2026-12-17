@@ -96,6 +96,21 @@
       "description": "Islamische Erinnerungs-App für Adhkar, Duas, Koranverse und Ahadith.",
       "longDescription": "Eine mobile App für eine tägliche Gewohnheit des Gedenkens: fünf kuratierte Karten pro Tag mit Adhkar, Duas, Koranversen und authentischen Ahadith, smarte Morgen- und Abendbenachrichtigungen, Homescreen-Widgets, ein Tasbih-Zähler und Streak-Tracking. Mit React Native und Expo auf einem Supabase-Backend entwickelt, vollständig zweisprachig (Arabisch mit RTL und Englisch), mit Premium-Abo über RevenueCat und Analysen über PostHog. Im App Store veröffentlicht."
     },
+    "cvJobMatcher": {
+      "title": "CV Match - KI-Abgleich von Lebenslauf und Stelle",
+      "description": "Ein feinabgestimmtes kleines Sprachmodell, das bewertet, wie gut ein Lebenslauf zu einer deutschen IT-Stellenanzeige passt.",
+      "longDescription": "Ein kleines KI-Modell liest einen Lebenslauf und eine deutsche IT-Stellenanzeige und liefert in Sekunden einen Score von 0 bis 100, passende und fehlende Skills sowie einen Tipp. Von Anfang bis Ende selbst gebaut: 839 IT-Stellenanzeigen der Bundesagentur für Arbeit, 1.200 erfundene Lebensläufe und 6.000 von einem großen Modell bewertete Paare, dann Qwen3.5-4B mit LoRA feinabgestimmt für etwa 2,60 $. Auf 600 ungesehenen Paaren liegt es im Schnitt 3,0 Punkte daneben (untrainiert: 12,8) und trifft die Einstufung in 92 % der Fälle. Bereitgestellt mit vLLM auf Modal hinter einer Supabase Edge Function, mit Fairness-Prüfung; Namen entfernt der Browser, bevor etwas gesendet wird."
+    },
+    "bewerberCockpit": {
+      "title": "Bewerber-Cockpit - KI-Recruiting für die Pflege",
+      "description": "Recruiting-Demo für das Gesundheitswesen: Bewerbung in einer Minute, KI-Vorsortierung und Dashboard mit Mandantentrennung.",
+      "longDescription": "Pflegekräfte bewerben sich in unter 60 Sekunden ohne Lebenslauf. Ein n8n-Workflow lässt jede Bewerbung von Claude nach den fachlichen Kriterien der Stelle bewerten (Score, Zusammenfassung, Stärken, offene Fragen), und die Einrichtung meldet sich mit einem Klick per WhatsApp. Das Cockpit zeigt Bewerbungen live als filterbare Liste oder als Pipeline mit Drag-and-drop, mit Mandantentrennung über Supabase Row Level Security, Edge Functions mit Validierung und Rate-Limit sowie DSGVO-bewusstem Umgang mit Daten. Die KI empfiehlt, ein Mensch entscheidet. Demo mit erfundenen Daten."
+    },
+    "kampagnenStudio": {
+      "title": "Kampagnen-Studio - Geprüfte Recruiting-Kampagnen",
+      "description": "Macht aus Fragebogen und Onboarding-Gespräch geprüfte Kundendaten, eine Landingpage und Creatives.",
+      "longDescription": "Die KI liest jede Angabe aus Fragebogen und Onboarding-Gespräch mit Quelle und wörtlichem Zitat aus. Code sucht dann jedes Zitat im Originaltext und markiert Widersprüche und Lücken, die ein Mensch klärt. Nur bestätigte Daten fließen in eine erzeugte Landingpage und Creatives in drei Formaten, gefolgt von einer Freigabe-Prüfliste und einem pausierten Datensatz für die Meta Marketing API. Aufgebaut auf einem n8n-Workflow mit Claude und mit Vitest getestet. Demo mit fiktiven Daten."
+    },
     "thesis": {
       "title": "Distanzfärbung von dünn besetzten Graphen",
       "description": "Bachelorarbeit über effiziente Implementierung von Algorithmen zur Distanzfärbung von dünn besetzten Graphen.",

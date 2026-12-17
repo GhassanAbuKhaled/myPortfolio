@@ -96,6 +96,21 @@
       "description": "Islamic daily reminder app for adhkar, duas, ayat and ahadith.",
       "longDescription": "A mobile app that builds a daily habit of remembrance: five curated cards a day of adhkar, duas, Quran verses and authentic ahadith, smart morning and evening notifications, home-screen widgets, a tasbeeh counter and streak tracking. Built with React Native and Expo on a Supabase backend, fully bilingual (Arabic RTL and English), with a premium tier via RevenueCat and analytics through PostHog. Published on the App Store."
     },
+    "cvJobMatcher": {
+      "title": "CV Match - AI CV-to-Job Matcher",
+      "description": "A fine-tuned small language model that scores how well a CV fits a German IT job ad.",
+      "longDescription": "A small AI model reads a CV and a German IT job ad and returns a 0–100 fit score, matching and missing skills, and a tip in seconds. Built end to end: 839 IT job ads from the Bundesagentur für Arbeit, 1,200 synthetic CVs and 6,000 teacher-labeled pairs, then Qwen3.5-4B fine-tuned with LoRA for about $2.60. On 600 unseen pairs it is off by 3.0 points on average (untrained: 12.8) and picks the same fit in 92% of cases. Served with vLLM on Modal behind a Supabase Edge Function, with a fairness check and names removed in the browser before anything is sent."
+    },
+    "bewerberCockpit": {
+      "title": "Bewerber-Cockpit - AI Recruiting for Nursing",
+      "description": "Recruiting demo for healthcare: one-minute applications, AI pre-screening and a multi-tenant dashboard.",
+      "longDescription": "Nurses apply in under 60 seconds without a CV. An n8n workflow has Claude score each application against the job's criteria (score, summary, strengths, open questions), and the facility follows up via WhatsApp in one click. The dashboard shows applications live as a filterable list or a drag-and-drop pipeline, with tenant isolation through Supabase Row Level Security, Edge Functions with validation and rate limiting, and GDPR-aware data handling. The AI recommends; a human always decides. Demo with fictional data."
+    },
+    "kampagnenStudio": {
+      "title": "Kampagnen-Studio - Verified Recruiting Campaigns",
+      "description": "Turns a client questionnaire and onboarding call into verified data, a landing page and ad creatives.",
+      "longDescription": "AI extracts each fact from a client questionnaire and onboarding call with its source and a verbatim quote. Code then checks every quote against the original text and flags contradictions and gaps for a human to resolve. Only confirmed data flows into a generated landing page and ad creatives in three formats, followed by a release checklist and a paused Meta Marketing API payload. Built on an n8n workflow with Claude and tested with Vitest. Demo with fictional data."
+    },
     "thesis": {
       "title": "Distance Coloring of Sparse Graphs",
       "description": "Bachelor thesis on efficient implementation of algorithms for distance coloring of sparse graphs.",
