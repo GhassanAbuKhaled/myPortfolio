@@ -16,9 +16,18 @@ import {
   SiGit,
   SiDocker,
   SiFigma,
+  SiExpo,
+  SiSupabase,
+  SiPostgresql,
+  SiPython,
+  SiHuggingface,
+  SiModal,
+  SiClaude,
+  SiJupyter,
 } from 'react-icons/si'
 import { FaJava, FaAws } from 'react-icons/fa'
-import { Webhook, FlaskConical } from 'lucide-react'
+import { TbBrandReactNative } from 'react-icons/tb'
+import { Webhook, FlaskConical, Layers, Zap, Workflow, Gauge } from 'lucide-react'
 import { useLanguage } from './LanguageProvider'
 
 interface Tech {
@@ -32,19 +41,22 @@ const PRIMARY = 'hsl(var(--primary))'
 const FOREGROUND = 'hsl(var(--foreground))'
 
 /**
- * Two balanced rows that mix frontend / backend / tools. Each row is long
- * enough (and includes wide labels like "Tailwind CSS") that a single copy
- * always overflows the capped container — so the seamless duplicate used for
- * the loop is never visible on screen at the same time.
+ * Two balanced rows that mix frontend / backend / tools, plus a third for
+ * AI / ML. Each row is long enough (and includes wide labels like
+ * "Tailwind CSS") that a single copy always overflows the capped container —
+ * so the seamless duplicate used for the loop is never visible on screen at
+ * the same time. Durations scale with item count to keep the speed even.
  */
 const ROWS: { items: Tech[]; duration: number; reverse: boolean }[] = [
   {
     reverse: false,
-    duration: 52,
+    duration: 64,
     items: [
       { name: 'React', Icon: SiReact, color: '#61DAFB' },
+      { name: 'React Native', Icon: TbBrandReactNative, color: '#61DAFB' },
       { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
       { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06B6D4' },
+      { name: 'Expo', Icon: SiExpo, color: FOREGROUND },
       { name: 'Node.js', Icon: SiNodedotjs, color: '#5FA04E' },
       { name: 'Spring Boot', Icon: SiSpringboot, color: '#6DB33F' },
       { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
@@ -55,17 +67,34 @@ const ROWS: { items: Tech[]; duration: number; reverse: boolean }[] = [
   },
   {
     reverse: true,
-    duration: 58,
+    duration: 71,
     items: [
       { name: 'Vue', Icon: SiVuedotjs, color: '#4FC08D' },
+      { name: 'Supabase', Icon: SiSupabase, color: '#3FCF8E' },
       { name: 'Framer Motion', Icon: SiFramer, color: '#0055FF' },
       { name: 'Express', Icon: SiExpress, color: FOREGROUND },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
       { name: 'Java', Icon: FaJava, color: '#E76F00' },
       { name: 'MySQL', Icon: SiMysql, color: '#4479A1' },
       { name: 'REST APIs', Icon: Webhook, color: PRIMARY },
       { name: 'Git', Icon: SiGit, color: '#F05032' },
       { name: 'AWS', Icon: FaAws, color: '#FF9900' },
       { name: 'Testing', Icon: FlaskConical, color: PRIMARY },
+    ],
+  },
+  {
+    reverse: false,
+    duration: 58,
+    items: [
+      { name: 'Python', Icon: SiPython, color: '#3776AB' },
+      { name: 'LoRA Fine-tuning', Icon: Layers, color: PRIMARY },
+      { name: 'Hugging Face', Icon: SiHuggingface, color: '#FFD21E' },
+      { name: 'vLLM', Icon: Zap, color: PRIMARY },
+      { name: 'Claude API', Icon: SiClaude, color: '#D97757' },
+      { name: 'Modal', Icon: SiModal, color: '#62DE61' },
+      { name: 'n8n', Icon: Workflow, color: '#EA4B71' },
+      { name: 'LLM Evaluation', Icon: Gauge, color: PRIMARY },
+      { name: 'Jupyter', Icon: SiJupyter, color: '#F37626' },
     ],
   },
 ]
