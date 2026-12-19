@@ -10,20 +10,20 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "title": "Full Stack Developer",
-    "description": "I craft exceptional digital experiences through clean code, thoughtful design, and cutting-edge technologies. Let's build something amazing together.",
+    "title": "Full-Stack Developer for AI Applications",
+    "description": "I build web and mobile apps with React, React Native and Node.js, and put AI to work inside them: language models like Claude and Gemini, multi-step AI pipelines and a model I trained myself.",
     "viewWork": "View My Work"
   },
   "about": {
     "title": "About Me",
-    "subtitle": "Passionate developer with a love for creating digital experiences",
-    "intro": "Hi, I'm Ghassan Abu Khaled - A Full Stack Developer",
-    "paragraph1": "I'm a passionate full-stack developer with over 3 years of experience building web applications. I specialize in React, Vue.js, Node.js, and modern web technologies to create seamless user experiences.",
-    "paragraph2": "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or enjoying a good cup of coffee while planning my next project.",
+    "subtitle": "A developer who brings AI into real products",
+    "intro": "Hi, I'm Ghassan Abu Khaled — a full-stack developer focused on AI",
+    "paragraph1": "I build web and mobile apps with React, TypeScript, React Native, Node.js and Java. My focus is AI-powered applications: at OKA I built a multi-step AI pipeline for public tenders, my app Lalisa estimates calories from a photo with Gemini, and for CV Match I trained my own model with LoRA.",
+    "paragraph2": "I care that AI is reliable: I check its answers in code, measure it against test data, and leave the decisions to people. When I code, I work with AI agents like Claude Code every day.",
     "location": "Location:",
     "locationValue": "Germany",
     "experience": "Experience:",
-    "experienceValue": "3+ Years",
+    "experienceValue": "4 Years",
     "availability": "Availability:",
     "availabilityValue": "Open to opportunities",
     "stats": {
@@ -41,26 +41,35 @@
     "techStack": "Tech Stack"
   },
   "ai": {
-    "eyebrow": "AI-Augmented Workflow",
-    "title": "I Build With AI, Not Around It",
-    "subtitle": "I treat AI as a senior pair-programmer — directing it with precise prompts, reviewing every line it writes, and shipping faster because of it.",
+    "eyebrow": "AI in Practice",
+    "title": "I Build AI Into Products — and Build With It",
+    "subtitle": "Four projects where AI does real work, from estimating calories in a photo to an AI pipeline for public tenders. When I code, I work with AI agents every day and check every result myself.",
     "toolsLabel": "The tools I reach for, every day",
     "capabilities": {
-      "prompt": {
-        "title": "Prompt Engineering",
-        "desc": "Context-rich, specific prompts that produce production-ready code — not boilerplate I have to rewrite."
+      "orchestration": {
+        "tag": "OTA",
+        "title": "AI Orchestration",
+        "desc": "A multi-step AI pipeline for public tenders: 4 AI steps per position, up to 20 calls in parallel, run time cut from 9 to 3 minutes."
       },
-      "pair": {
-        "title": "AI Pair Programming",
-        "desc": "Real-time collaboration inside the editor, keeping me in flow instead of switching to a chat tab."
+      "model": {
+        "tag": "CV Match",
+        "title": "Trained My Own Model",
+        "desc": "Trained a 4B model with LoRA that scores CVs against IT job ads: off by 3.0 points in testing, down from 12.8. Served as an API on a GPU."
       },
-      "agentic": {
-        "title": "Agentic Workflows",
-        "desc": "Delegating multi-file refactors, tests, and migrations to agents like Claude Code — then verifying the result."
+      "product": {
+        "tag": "Lalisa",
+        "title": "AI Inside the App",
+        "desc": "Gemini recognizes meals in photos and estimates calories and macros, through Supabase Edge Functions. Live in the App Store."
       },
-      "review": {
-        "title": "AI-Assisted Review",
-        "desc": "Using AI as a relentless second reviewer to catch bugs and edge cases before they reach a pull request."
+      "automation": {
+        "tag": "Bewerber-Cockpit",
+        "title": "AI Automation",
+        "desc": "An n8n workflow has Claude score every application: score, summary, open questions. A person makes the decision."
+      },
+      "agents": {
+        "tag": "Daily work",
+        "title": "Building With AI Agents",
+        "desc": "Refactors, tests and reviews with Claude Code and Cursor: precise prompts, and I check every result myself."
       }
     }
   },
@@ -78,7 +87,8 @@
     "moreTitle": "More Projects",
     "moreSubtitle": "Full-stack, research and internship work.",
     "practiceTitle": "Practice & Learning",
-    "practiceSubtitle": "Early projects I built while learning the fundamentals."
+    "practiceSubtitle": "Early projects I built while learning the fundamentals.",
+    "aiBadge": "AI"
   },
   "project": {
     "taskManager": {
@@ -155,6 +165,11 @@
       "title": "Modern Social Chat Platform",
       "description": "Real-time messaging application with video/audio calling capabilities.",
       "longDescription": "A real-time messaging application built with Vue.js and TypeScript, featuring video/audio calling, draggable call windows, and responsive design. Includes user authentication, live chat with Socket.io, and a modern UI optimized for both desktop and mobile devices."
+    },
+    "ota": {
+      "title": "OTA - AI Agent for Public Tenders",
+      "description": "A web app where AI reads public tenders and suggests the matching article from the OKA catalog for every position.",
+      "longDescription": "Built at OKA Büromöbel: the app reads the documents of a public tender, sums up requirements and deadlines with a quote and page number, and suggests an article from the OKA catalog for every position, with its reasoning and further candidates. Behind it is a multi-step AI pipeline with 4 AI steps per position; the code checks every answer, for example whether a quote really appears in the text. Up to 20 calls run in parallel, which cut the run time from 9 to 3 minutes. In the screenshots, the tender number and file names are replaced and prices are blurred."
     }
   },
   "certifications": {

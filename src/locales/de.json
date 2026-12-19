@@ -10,20 +10,20 @@
   },
   "hero": {
     "greeting": "Hallo, ich bin",
-    "title": "Full Stack Entwickler",
-    "description": "Ich gestalte außergewöhnliche digitale Erlebnisse durch sauberen Code, durchdachtes Design und modernste Technologien. Lassen Sie uns gemeinsam etwas Erstaunliches aufbauen.",
+    "title": "Full-Stack-Entwickler für KI-Anwendungen",
+    "description": "Ich baue Web- und Mobile-Apps mit React, React Native und Node.js und bringe KI hinein: Sprachmodelle wie Claude und Gemini, mehrstufige KI-Pipelines und ein selbst trainiertes Modell.",
     "viewWork": "Meine Arbeit ansehen"
   },
   "about": {
     "title": "Über mich",
-    "subtitle": "Leidenschaftlicher Entwickler mit Liebe zur Gestaltung digitaler Erlebnisse",
-    "intro": "Hallo, ich bin Ghassan Abu Khaled - Ein Full Stack Entwickler",
-    "paragraph1": "Ich bin ein leidenschaftlicher Full-Stack-Entwickler mit über 3 Jahren Erfahrung im Aufbau von Webanwendungen. Ich bin spezialisiert auf React, Vue.js, Node.js und moderne Webtechnologien, um nahtlose Benutzererlebnisse zu schaffen.",
-    "paragraph2": "Wenn ich nicht programmiere, findet man mich beim Erkunden neuer Technologien, beim Beitragen zu Open-Source-Projekten oder beim Genießen einer guten Tasse Kaffee während der Planung meines nächsten Projekts.",
+    "subtitle": "Entwickler, der KI in echte Produkte bringt",
+    "intro": "Hallo, ich bin Ghassan Abu Khaled – Full-Stack-Entwickler mit Fokus auf KI",
+    "paragraph1": "Ich entwickle Web- und Mobile-Apps mit React, TypeScript, React Native, Node.js und Java. Mein Schwerpunkt sind KI-gestützte Anwendungen: Bei OKA habe ich eine mehrstufige KI-Pipeline für Ausschreibungen gebaut, meine App Lalisa schätzt Kalorien per Foto mit Gemini, und für CV Match habe ich ein eigenes Modell mit LoRA trainiert.",
+    "paragraph2": "Mir ist wichtig, dass KI verlässlich arbeitet: Ich prüfe ihre Antworten im Code, messe sie an Testdaten und lasse die Entscheidungen bei Menschen. Beim Programmieren arbeite ich täglich mit KI-Agenten wie Claude Code.",
     "location": "Standort:",
     "locationValue": "Deutschland",
     "experience": "Erfahrung:",
-    "experienceValue": "3+ Jahre",
+    "experienceValue": "4 Jahre",
     "availability": "Verfügbarkeit:",
     "availabilityValue": "Offen für Angebote",
     "stats": {
@@ -41,26 +41,35 @@
     "techStack": "Tech Stack"
   },
   "ai": {
-    "eyebrow": "KI-gestützter Workflow",
-    "title": "Ich entwickle mit KI – nicht drumherum",
-    "subtitle": "Ich nutze KI wie einen erfahrenen Pair-Programmer: gesteuert durch präzise Prompts, jede Zeile geprüft – und dadurch schneller am Ziel.",
+    "eyebrow": "KI in der Praxis",
+    "title": "Ich baue KI in Produkte – und entwickle mit ihr",
+    "subtitle": "Vier Projekte, in denen KI echte Arbeit macht: vom Kalorien-Schätzer per Foto bis zur KI-Pipeline für Ausschreibungen. Beim Programmieren arbeite ich täglich mit KI-Agenten und prüfe jedes Ergebnis selbst.",
     "toolsLabel": "Die Tools, zu denen ich täglich greife",
     "capabilities": {
-      "prompt": {
-        "title": "Prompt Engineering",
-        "desc": "Kontextreiche, präzise Prompts, die produktionsreifen Code liefern – kein Boilerplate, das ich neu schreiben muss."
+      "orchestration": {
+        "tag": "OTA",
+        "title": "KI-Orchestrierung",
+        "desc": "Mehrstufige KI-Pipeline für Ausschreibungen: 4 KI-Schritte je Position, bis zu 20 Aufrufe parallel, Laufzeit von 9 auf 3 Minuten."
       },
-      "pair": {
-        "title": "KI-Pair-Programming",
-        "desc": "Zusammenarbeit in Echtzeit direkt im Editor – ich bleibe im Flow, statt in einen Chat-Tab zu wechseln."
+      "model": {
+        "tag": "CV Match",
+        "title": "Eigenes Modell trainiert",
+        "desc": "Ein 4B-Modell mit LoRA trainiert, das Lebensläufe gegen IT-Stellen bewertet: im Test 3,0 statt 12,8 Punkte Abweichung. Läuft als API auf einer GPU."
       },
-      "agentic": {
-        "title": "Agentische Workflows",
-        "desc": "Refactorings über mehrere Dateien, Tests und Migrationen an Agenten wie Claude Code delegieren – und das Ergebnis verifizieren."
+      "product": {
+        "tag": "Lalisa",
+        "title": "KI in der App",
+        "desc": "Gemini erkennt Mahlzeiten auf Fotos und schätzt Kalorien und Nährwerte, über Supabase Edge Functions. Im App Store veröffentlicht."
       },
-      "review": {
-        "title": "KI-gestütztes Review",
-        "desc": "KI als unermüdlicher zweiter Reviewer, der Bugs und Edge-Cases findet, bevor sie in einen Pull Request gelangen."
+      "automation": {
+        "tag": "Bewerber-Cockpit",
+        "title": "KI-Automatisierung",
+        "desc": "Ein n8n-Workflow lässt Claude jede Bewerbung bewerten: Score, Zusammenfassung, offene Fragen. Die Entscheidung trifft ein Mensch."
+      },
+      "agents": {
+        "tag": "Alltag",
+        "title": "Entwickeln mit KI-Agenten",
+        "desc": "Refactorings, Tests und Reviews mit Claude Code und Cursor: präzise Prompts, und jedes Ergebnis prüfe ich selbst."
       }
     }
   },
@@ -78,7 +87,8 @@
     "moreTitle": "Weitere Projekte",
     "moreSubtitle": "Full-Stack-, Forschungs- und Praktikumsprojekte.",
     "practiceTitle": "Übung & Lernen",
-    "practiceSubtitle": "Frühe Projekte aus meiner Lernphase mit den Grundlagen."
+    "practiceSubtitle": "Frühe Projekte aus meiner Lernphase mit den Grundlagen.",
+    "aiBadge": "KI"
   },
   "project": {
     "taskManager": {
@@ -155,6 +165,11 @@
       "title": "Moderne Social Chat Plattform",
       "description": "Echtzeit-Messaging-Anwendung mit Video-/Audio-Anruf-Funktionen.",
       "longDescription": "Eine Echtzeit-Messaging-Anwendung, entwickelt mit Vue.js und TypeScript, mit Video-/Audio-Anrufen, ziehbaren Anruffenstern und responsivem Design. Beinhaltet Benutzerauthentifizierung, Live-Chat mit Socket.io und eine moderne Benutzeroberfläche, optimiert für Desktop und mobile Geräte."
+    },
+    "ota": {
+      "title": "OTA - KI-Agent für Ausschreibungen",
+      "description": "Web-App, in der eine KI öffentliche Ausschreibungen liest und zu jeder Position den passenden Artikel aus dem OKA-Katalog vorschlägt.",
+      "longDescription": "Bei OKA Büromöbel gebaut: Die App liest die Unterlagen einer öffentlichen Ausschreibung, fasst Anforderungen und Fristen mit Zitat und Seitenangabe zusammen und schlägt zu jeder Position einen Artikel aus dem OKA-Katalog vor, mit Begründung und weiteren Kandidaten. Dahinter steht eine mehrstufige KI-Pipeline mit 4 KI-Schritten je Position; der Code prüft jede Antwort, zum Beispiel ob ein Zitat wirklich im Text steht. Bis zu 20 Aufrufe laufen parallel, so sank die Laufzeit von 9 auf 3 Minuten. Auf den Screenshots sind Vergabenummer und Dateinamen ersetzt und die Preise unkenntlich gemacht."
     }
   },
   "certifications": {

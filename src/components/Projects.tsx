@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion'
 import { useRef, useMemo, memo, useState, useEffect, FC } from 'react'
-import { ExternalLink, Code2, ArrowRight, Calendar, Building2, UserRound, Star } from 'lucide-react'
+import { ExternalLink, Code2, ArrowRight, Calendar, Building2, UserRound, Star, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/components/LanguageProvider'
 import { ImageWithLoading } from '@/components/ui/image-with-loading'
@@ -32,9 +32,24 @@ interface Project {
   role: string
   featured: boolean
   isEducational?: boolean
+  /** Anchor id `project-<slug>`, so other sections can link to the card. */
+  slug?: string
+  /** Shows the AI badge. */
+  ai?: boolean
+  /** The screenshots are wide desktop shots, shown one at a time. */
+  wideImages?: boolean
 }
 
 type TFn = (key: string) => string
+
+const AIBadge: FC<{ t: TFn }> = ({ t }) => (
+  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+    <Sparkles className="h-3 w-3" />
+    {t('projects.aiBadge')}
+  </span>
+)
+
+const anchorId = (project: Project) => (project.slug ? `project-${project.slug}` : undefined)
 
 // Official Apple logo (lucide's "Apple" is a fruit, not the brand mark)
 const AppleIcon = ({ className }: { className?: string }) => (
@@ -43,7 +58,7 @@ const AppleIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
-const ProjectGallery: FC<{ images: string[]; alt: string }> = ({ images, alt }) => {
+const ProjectGallery: FC<{ images: string[]; alt: string; wide?: boolean }> = ({ images, alt, wide = false }) => {
   const [api, setApi] = useState<CarouselApi>()
   const [selected, setSelected] = useState(0)
   const [snapCount, setSnapCount] = useState(0)
@@ -66,16 +81,20 @@ const ProjectGallery: FC<{ images: string[]; alt: string }> = ({ images, alt }) 
   return (
     // Backdrop stays light in both themes — it matches the screenshots' own background
     <div className="relative flex h-full w-full flex-col justify-center bg-gradient-to-b from-[#eef2ee] to-[#dde7de] px-3 pb-8 pt-3">
-      {/* Portrait screenshots: several per view so each one fills its slot instead of floating in a 16:9 box */}
+      {/* Portrait screenshots: several per view so each one fills its slot instead of floating in a 16:9 box.
+          Wide (desktop) screenshots: one per view, whole. */}
       <Carousel setApi={setApi} opts={{ align: 'start', containScroll: 'trimSnaps' }} className="w-full">
         <CarouselContent className="-ml-2">
           {images.map((src, i) => (
-            <CarouselItem key={src} className="basis-1/2 pl-2 sm:basis-1/3">
+            <CarouselItem key={src} className={cn('pl-2', wide ? 'basis-full' : 'basis-1/2 sm:basis-1/3')}>
               <img
                 src={src}
                 alt={`${alt} — screenshot ${i + 1} of ${images.length}`}
                 loading="lazy"
-                className="aspect-[591/1280] w-full rounded-xl object-cover shadow-md"
+                className={cn(
+                  'w-full rounded-xl object-cover shadow-md',
+                  wide ? 'aspect-[16/10] object-top' : 'aspect-[591/1280]',
+                )}
               />
             </CarouselItem>
           ))}
@@ -195,7 +214,7 @@ const FeatureCard: FC<{
         </span>
       )}
       {project.images && project.images.length > 1 ? (
-        <ProjectGallery images={project.images} alt={t(project.titleKey)} />
+        <ProjectGallery images={project.images} alt={t(project.titleKey)} wide={project.wideImages} />
       ) : (
         <div className="aspect-video w-full overflow-hidden">
           <ImageWithLoading src={project.image} alt={t(project.titleKey)} className="h-full w-full object-cover" loadingSize="lg" />
@@ -204,9 +223,10 @@ const FeatureCard: FC<{
     </div>
 
     <div className="flex flex-col justify-center gap-4 p-7 md:p-9">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {project.icon && <AppIcon src={project.icon} className="h-14 w-14 md:h-16 md:w-16" />}
         <h3 className="text-2xl font-bold md:text-3xl">{t(project.titleKey)}</h3>
+        {project.ai && <AIBadge t={t} />}
       </div>
       <MetaRow project={project} />
       <p className="leading-relaxed text-muted-foreground">{t(project.longDescriptionKey)}</p>
@@ -244,7 +264,7 @@ const FeatureCard: FC<{
 const ProjectCard: FC<{ project: Project; t: TFn }> = memo(({ project, t }) => (
   <div className={`group flex h-full flex-col overflow-hidden ${CARD}`}>
     {project.images && project.images.length > 1 ? (
-      <ProjectGallery images={project.images} alt={t(project.titleKey)} />
+      <ProjectGallery images={project.images} alt={t(project.titleKey)} wide={project.wideImages} />
     ) : (
       <div className="aspect-video overflow-hidden">
         {project.imageType === 'file' ? (
@@ -264,9 +284,10 @@ const ProjectCard: FC<{ project: Project; t: TFn }> = memo(({ project, t }) => (
 
     <div className="flex flex-1 flex-col p-6">
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {project.icon && <AppIcon src={project.icon} className="h-11 w-11" />}
           <h3 className="text-xl font-semibold">{t(project.titleKey)}</h3>
+          {project.ai && <AIBadge t={t} />}
         </div>
         <ProjectLinks project={project} />
       </div>
@@ -342,6 +363,8 @@ const Projects = () => {
       {
         id: 9,
         titleKey: 'project.lalisa.title',
+        slug: 'lalisa',
+        ai: true,
         descriptionKey: 'project.lalisa.description',
         longDescriptionKey: 'project.lalisa.longDescription',
         image: `${import.meta.env.BASE_URL}images/projects/lalisa/01-home.png`,
@@ -388,8 +411,34 @@ const Projects = () => {
         featured: true,
       },
       {
+        id: 14,
+        titleKey: 'project.ota.title',
+        slug: 'ota',
+        ai: true,
+        descriptionKey: 'project.ota.description',
+        longDescriptionKey: 'project.ota.longDescription',
+        image: `${import.meta.env.BASE_URL}images/projects/ota/01-positionen.png`,
+        imageType: 'file',
+        // screenshots of a local run: tender number and file names replaced, prices blurred
+        wideImages: true,
+        images: [
+          `${import.meta.env.BASE_URL}images/projects/ota/01-positionen.png`,
+          `${import.meta.env.BASE_URL}images/projects/ota/02-uebersicht.png`,
+          `${import.meta.env.BASE_URL}images/projects/ota/03-anforderungen.png`,
+        ],
+        technologies: ['TypeScript', 'React', 'Node.js', 'MySQL', 'Docker', 'Claude'],
+        githubUrl: '',
+        liveUrl: 'https://ota.oka.de',
+        date: '11/2026',
+        place: 'OKA Büromöbel',
+        role: 'Software Developer',
+        featured: true,
+      },
+      {
         id: 11,
         titleKey: 'project.cvJobMatcher.title',
+        slug: 'cv-match',
+        ai: true,
         descriptionKey: 'project.cvJobMatcher.description',
         longDescriptionKey: 'project.cvJobMatcher.longDescription',
         image: `${import.meta.env.BASE_URL}images/projects/cv-job-matcher.png`,
@@ -405,6 +454,8 @@ const Projects = () => {
       {
         id: 12,
         titleKey: 'project.bewerberCockpit.title',
+        slug: 'bewerber-cockpit',
+        ai: true,
         descriptionKey: 'project.bewerberCockpit.description',
         longDescriptionKey: 'project.bewerberCockpit.longDescription',
         image: `${import.meta.env.BASE_URL}images/projects/bewerber-cockpit.png`,
@@ -420,6 +471,8 @@ const Projects = () => {
       {
         id: 13,
         titleKey: 'project.kampagnenStudio.title',
+        slug: 'kampagnen-studio',
+        ai: true,
         descriptionKey: 'project.kampagnenStudio.description',
         longDescriptionKey: 'project.kampagnenStudio.longDescription',
         image: `${import.meta.env.BASE_URL}images/projects/kampagnen-studio.png`,
@@ -606,10 +659,14 @@ const Projects = () => {
               <SectionHeading title={t('projects.publishedTitle')} subtitle={t('projects.publishedSubtitle')} />
             </motion.div>
           )}
+          {/* The anchor sits on a still wrapper: the card inside slides in, and a jump
+              made before the slide ends must still land where the card ends up. */}
           {spotlights.map((project, i) => (
-            <motion.div key={project.id} variants={variants.item} className="mb-8">
-              <FeatureCard project={project} t={t} reverse={i % 2 === 1} badge={i === 0} />
-            </motion.div>
+            <div key={project.id} id={anchorId(project)} className="mb-8 scroll-mt-24">
+              <motion.div variants={variants.item}>
+                <FeatureCard project={project} t={t} reverse={i % 2 === 1} badge={i === 0} />
+              </motion.div>
+            </div>
           ))}
 
           {/* Main grid */}
@@ -620,9 +677,11 @@ const Projects = () => {
           )}
           <div className="mb-16 grid gap-6 lg:grid-cols-2">
             {mainProjects.map((project) => (
-              <motion.div key={project.id} variants={variants.item}>
-                <ProjectCard project={project} t={t} />
-              </motion.div>
+              <div key={project.id} id={anchorId(project)} className="scroll-mt-24">
+                <motion.div variants={variants.item} className="h-full">
+                  <ProjectCard project={project} t={t} />
+                </motion.div>
+              </div>
             ))}
           </div>
 
